@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio: Pensamiento Computacional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        .fade-in { animation: fadeIn 0.5s ease forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Smooth transition for accordion */
+        .answer-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease; }
+        .answer-content.open { max-height: 500px; padding-top: 0.75rem; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen">
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="hidden md:flex flex-col w-80 bg-slate-900 border-r border-slate-800 fixed h-full overflow-y-auto z-10">
+            <div class="p-6 border-b border-slate-800">
+                <h1 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="book-open" class="text-indigo-400"></i>
+                    Guía de Estudio
+                </h1>
+                <p class="text-xs text-slate-500 mt-1">Pensamiento Computacional</p>
+            </div>
+            <nav class="flex-1 py-4 space-y-1 px-3" id="nav-list">
+                <!-- Nav items injected via JS -->
+            </nav>
+            <div class="p-4 border-t border-slate-800">
+                <div class="bg-slate-800/50 rounded-lg p-3">
+                    <p class="text-xs text-slate-400 mb-1">Preguntas totales</p>
+                    <p class="text-lg font-bold text-indigo-400">61</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 md:ml-80 p-6 md:p-12 max-w-5xl mx-auto">
+            
+            <!-- Hero -->
+            <header class="mb-16 text-center md:text-left fade-in" style="animation-delay: 0ms;">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-4">
+                    Examen Extraordinario
+                </span>
+                <h2 class="text-4xl font-bold text-white mb-4">Preguntas y Respuestas</h2>
+                <p class="text-slate-400 text-lg">Ozaria, Python, Lógica Booleana, Karnaugh y Diseño de Interfaces.</p>
+                
+                <!-- Mobile Nav Trigger -->
+                <div class="md:hidden mt-6">
+                    <select id="mobile-nav-select" onchange="scrollToSection(this.value)" class="w-full bg-slate-800 border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        <!-- Options injected via JS -->
+                    </select>
+                </div>
+            </header>
+
+            <!-- Sections Container -->
+            <div id="content-container" class="space-y-20">
+                <!-- Content injected via JS -->
+            </div>
+
+            <footer class="mt-20 border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+                <p>Generado basado en el documento "RESPUESTAS_CON_IMAGENES.docx"</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const studyData = [
+            {
+                id: "sec-1",
+                title: "Sección 1: Condicionales en Ozaria",
+                icon: "terminal",
+                color: "blue",
+                questions: [
+                    { id: 1, q: "En Ozaria, el personaje debe avanzar solo si tiene más de 3 monedas (if coins > 3). ¿Qué ocurre al ejecutar el programa?", a: "El personaje avanza únicamente cuando coins es estrictamente mayor que 3. Con 3 monedas o menos no se mueve, porque > 3 excluye el valor 3." },
+                    { id: 2, q: "El personaje debe moverse si tiene al menos 2 monedas, pero el estudiante usa if coins > 2. ¿Qué ajuste haría que el programa cumpla con la condición?", a: "Cambiar coins > 2 por coins >= 2. El operador >= (mayor o igual) incluye el valor 2; > 2 lo excluye." },
+                    { id: 3, q: "El personaje debe avanzar 2 pasos en cada ronda, pero el estudiante solo escribe hero.moveRight() una vez. ¿Qué sucede?", a: "El personaje avanza solo 1 paso. Para cumplir 2 pasos se necesita llamar hero.moveRight() dos veces o usar un ciclo con range(2)." },
+                    { id: 4, q: "El personaje debe subir una vez por fila, pero el estudiante coloca hero.moveUp() dentro del ciclo interno. ¿Qué error hay en el diseño?", a: "El personaje sube en cada columna de cada fila, en lugar de una sola vez al terminar la fila. hero.moveUp() debe estar en el ciclo externo, fuera del interno." },
+                    { id: 5, q: "Un estudiante escribe un código con una condición de ciclo que nunca cambia. ¿Qué problema tiene?", a: "El código produce un bucle infinito: la condición de paro nunca se vuelve falsa, por lo que el programa se congela y nunca avanza." },
+                    { id: 6, q: "Un estudiante quiere que el personaje suba una vez al terminar cada fila, pero coloca hero.moveUp() dentro del ciclo interno. ¿Qué problema tiene?", a: "El personaje sube una vez por cada columna recorrida en lugar de una sola vez por fila. La instrucción debe ir en el ciclo externo, después de cerrar el interno." },
+                    { id: 7, q: "Un estudiante usa varias anidaciones. ¿Qué aspecto debe cuidar para evitar errores?", a: "La indentación correcta de cada bloque y el uso de variables contadoras independientes en cada ciclo, para que las anidaciones sean legibles y funcionen correctamente." }
+                ]
+            },
+            {
+                id: "sec-2",
+                title: "Sección 2: Operadores lógicos (and / or / not)",
+                icon: "git-branch",
+                color: "purple",
+                questions: [
+                    { id: 8, q: "El personaje debe avanzar únicamente cuando hay enemigo Y tiene energía. Un estudiante usa if enemy or energy. ¿Cuál es la mejor evaluación?", a: "Incorrecto. or permite avanzar con solo una condición; la misión exige ambas. La condición correcta es if enemy and energy." },
+                    { id: 9, q: "El personaje debe avanzar en cualquier caso, pero el estudiante usa if True. ¿Qué problema presenta?", a: "Usar if True hace el condicional innecesario. Si el personaje debe moverse siempre, basta llamar directamente a hero.moveRight() sin condición." },
+                    { id: 10, q: "El personaje debe avanzar si tiene enemigo O tiene poción. Dos estudiantes proponen soluciones distintas. ¿Cuál es la mejor evaluación?", a: "La correcta usa if enemy or potion. or permite avanzar cuando al menos una condición es verdadera, que es exactamente lo requerido." },
+                    { id: 11, q: "(Continuación) ¿Cuál de las dos soluciones propuestas es correcta?", a: "La solución que usa or es correcta. Basta con que una condición se cumpla para que el personaje pueda avanzar, tal como lo especifica la misión." },
+                    { id: 12, q: "El personaje debe avanzar excepto cuando hay enemigo Y tiene energía. Un estudiante usa if not (enemy and energy). ¿Qué se puede decir?", a: "La solución es correcta. not (enemy and energy) bloquea solo cuando ambas son True, permitiendo el movimiento en todos los demás escenarios." },
+                    { id: 13, q: "El personaje debe atacar solo cuando hay enemigo Y tiene energía, pero el estudiante usa if enemy or energy. ¿Cuál es el problema?", a: "or hace que el personaje ataque con solo una condición cumplida, lo que puede ser ineficiente. La condición correcta es if enemy and energy." }
+                ]
+            },
+            {
+                id: "sec-3",
+                title: "Sección 3: Análisis de código — ciclos for y anidados",
+                icon: "code-2",
+                color: "green",
+                questions: [
+                    { id: 14, q: "Observa el código con un ciclo for y hero.moveRight(). ¿Cuál es el comportamiento?", a: "El personaje se mueve a la derecha exactamente tantas veces como indica el rango del ciclo for. Cada iteración ejecuta una vez hero.moveRight()." },
+                    { id: 15, q: "Observa el código: ciclo for i in range(4) con ciclo interno for j in range(3). ¿Cuántas veces se ejecuta hero.moveRight()?", a: "12 veces. El ciclo externo itera 4 veces y el interno 3 por cada iteración externa: 4 × 3 = 12." },
+                    { id: 16, q: "Observa el código con rango o variable mal usada. ¿Qué problema presenta?", a: "El código usa la variable de ciclo o el rango incorrectamente, provocando más o menos movimientos de los esperados." },
+                    { id: 17, q: "Observa el código con ciclos anidados. ¿Qué patrón sigue el personaje?", a: "El personaje recorre una cuadrícula: el ciclo externo controla las filas y el interno las columnas, avanzando de izquierda a derecha en cada fila antes de subir." },
+                    { id: 18, q: "Observa el código: ciclo externo range(3), interno range(4) con hero.moveRight(). ¿Cuántos movimientos en total?", a: "12 movimientos: 3 filas × 4 columnas = 12 llamadas a hero.moveRight()." },
+                    { id: 19, q: "Observa el código: ciclo de 2 veces con if hero.health < 50. ¿Qué ocurre si la vida es menor que 50 en ambas repeticiones?", a: "La acción dentro del if se ejecuta en ambas iteraciones, es decir, el personaje realiza la acción defensiva dos veces." },
+                    { id: 20, q: "Observa el código: ciclo externo range(5), interno range(3). ¿Cuántas veces se ejecuta hero.moveRight()?", a: "15 veces: 5 iteraciones externas × 3 internas = 15 ejecuciones." },
+                    { id: 21, q: "Observa el código con hero.moveUp() mal colocado. ¿Qué problema presenta?", a: "Si hero.moveUp() está en el ciclo interno, el personaje sube en cada columna de cada fila en vez de una sola vez por fila. Debe ir en el ciclo externo." },
+                    { id: 22, q: "Observa el código: ¿Qué pasaría si hero.moveUp() se coloca dentro del ciclo interno?", a: "El personaje subiría múltiples veces por fila (una por columna), arruinando el recorrido. Lo correcto es colocarlo en el ciclo externo, después del interno." },
+                    { id: 23, q: "Observa el código: if energy > 5 excluye energy == 5. ¿Qué cambio permite avanzar también cuando energy sea exactamente 5?", a: "Cambiar energy > 5 por energy >= 5. El operador >= incluye el valor 5." },
+                    { id: 24, q: "Observa el código con if/else y coins == 3. ¿Qué ocurre?", a: "Si coins es exactamente 3 se ejecuta el bloque if; en cualquier otro valor se ejecuta el else. Solo hay dos ramas posibles." },
+                    { id: 25, q: "Observa el código con if/elif. ¿Qué ocurre?", a: "Las condiciones se evalúan en orden. La primera que sea verdadera ejecuta su bloque y se omiten las demás. Si ninguna es verdadera, se ejecuta el else (si existe)." },
+                    { id: 26, q: "Observa el código con operaciones matemáticas. ¿Qué resultado se obtiene?", a: "El resultado sigue el orden PEMDAS/BODMAS: primero potencias, luego multiplicación/división y finalmente suma/resta." }
+                ]
+            },
+            {
+                id: "sec-4",
+                title: "Sección 4: Operadores lógicos — código con valores explícitos",
+                icon: "toggle-right",
+                color: "amber",
+                questions: [
+                    { id: 27, q: "enemy=True, energy=False, if enemy and energy. Un estudiante dice que el personaje se moverá porque hay enemigo. ¿Cuál es la evaluación?", a: "Incorrecto. and requiere que AMBAS sean verdaderas. Como energy=False, la condición completa es False y el personaje NO se mueve." },
+                    { id: 28, q: "enemy=False, energy=True, if enemy or energy. Un estudiante dice que no se moverá porque no tiene energía. ¿Qué opinas?", a: "Incorrecto. Con or basta que UNA sea verdadera. Como energy=True la condición es True y el personaje SÍ se mueve." },
+                    { id: 29, q: "enemy=True, energy=True, if not (enemy and energy). ¿Cuál es el resultado?", a: "El personaje NO se mueve. enemy and energy = True; not True = False. La condición es falsa y no se ejecuta la acción." },
+                    { id: 30, q: "enemy=False, energy=False, if enemy or energy. ¿Qué cambio permitiría que la acción se ejecute?", a: "Poner al menos uno de los valores en True (enemy=True o energy=True), ya que or necesita solo una condición verdadera." },
+                    { id: 31, q: "enemy=True, energy=False, if enemy and energy. Un estudiante dice que el personaje atacará porque hay enemigo. ¿Cuál es la evaluación?", a: "Incorrecto. and exige que ambas sean True. Como energy=False, la condición es False y el personaje no atacará." },
+                    { id: 32, q: "danger=False, if not danger. Un estudiante afirma que el personaje no se moverá porque danger es False. ¿Qué opinas?", a: "Incorrecto. not False = True, por lo que la condición SÍ se cumple y el personaje se mueve. not invierte el valor booleano." },
+                    { id: 33, q: "Observa el código con and/or. ¿Cuál modificación haría que el personaje se mueva?", a: "La modificación que haga verdadera al menos una condición del or, o todas las condiciones del and, dependiendo del operador usado." },
+                    { id: 34, q: "Observa el código con expresión booleana compleja. ¿Cuál afirmación es correcta?", a: "La afirmación correcta analiza el operador principal: and requiere ambas True; or requiere solo una; not invierte el valor antes de evaluar." }
+                ]
+            },
+            {
+                id: "sec-5",
+                title: "Sección 5: Identificación de errores en código",
+                icon: "bug",
+                color: "red",
+                questions: [
+                    { id: 35, q: "Observa el siguiente código: una acción que debería hacerse fuera del ciclo está dentro. ¿Qué problema tiene?", a: "La acción se repite en cada iteración cuando debería ejecutarse solo una vez al terminar el ciclo completo." },
+                    { id: 36, q: "Observa el siguiente código: if coins == 3 pero el mensaje no aparece con coins=2. ¿Qué cambio haría que se muestre?", a: "Cambiar coins == 3 por coins <= 3 o ajustar la condición para incluir el valor 2 según lo que la misión requiera." },
+                    { id: 37, q: "Observa el mapa de Karnaugh. Un estudiante afirma que no es posible simplificarlo. ¿Cuál es la evaluación?", a: "Incorrecto. Los mapas de Karnaugh siempre permiten simplificación agrupando celdas adyacentes con valor 1 en grupos de potencias de 2." },
+                    { id: 38, q: "Observa el mapa de Karnaugh. Un estudiante analiza cada celda por separado. ¿Qué problema tiene esta decisión?", a: "Al no agrupar celdas, la expresión booleana no queda simplificada. El propósito del mapa de Karnaugh es minimizar la expresión lógica mediante agrupaciones." },
+                    { id: 39, q: "Observa el mapa de Karnaugh. Un estudiante propone una condición compleja en vez de simplificar. ¿Cuál es la evaluación?", a: "Incorrecto. El mapa existe para simplificar condiciones complejas. No aprovechar la simplificación genera código más largo, difícil de leer y propenso a errores." },
+                    { id: 40, q: "Observa el siguiente código con operador lógico incorrecto. ¿Cuál es el error?", a: "Se usa el operador lógico equivocado (and en lugar de or o viceversa), cambiando el comportamiento del programa respecto a lo que se desea." },
+                    { id: 41, q: "Observa el siguiente código con variable mal nombrada. ¿Cuál es el error?", a: "Se usa un nombre de variable diferente al declarado (Python distingue mayúsculas de minúsculas) o la variable no fue inicializada, causando error en ejecución." },
+                    { id: 42, q: "Observa el siguiente código con error lógico en la condición. ¿Cuál es el error lógico?", a: "La condición nunca se cumple (o siempre se cumple) debido a un operador de comparación incorrecto, haciendo que la acción nunca (o siempre) se ejecute." },
+                    { id: 43, q: "Observa el siguiente código con error de indentación. ¿Cuál es el error?", a: "Una línea está al nivel de indentación incorrecto, causando que pertenezca a un bloque diferente al esperado (dentro o fuera de un if, for, etc.)." },
+                    { id: 44, q: "Observa el siguiente código con comparación incorrecta. ¿Cuál es el error?", a: "Se usa = (asignación) en lugar de == (comparación de igualdad) dentro de la condición del if, lo que no funciona en Python." }
+                ]
+            },
+            {
+                id: "sec-6",
+                title: "Sección 6: Expresiones booleanas y mapas de Karnaugh",
+                icon: "grid",
+                color: "cyan",
+                questions: [
+                    { id: 45, q: "Observa la expresión: True and False or True. Un estudiante dice que el resultado es True porque hay un valor verdadero. ¿Cuál es la evaluación?", a: "El resultado final es True, pero la explicación es incompleta. Por precedencia: (True and False)=False, luego False or True=True. Es el or el que determina el resultado, no simplemente 'haber un valor verdadero'." },
+                    { id: 46, q: "Observa los dos mapas de Karnaugh. Un estudiante afirma que ambos se simplifican de la misma forma. ¿Cuál es la evaluación?", a: "Incorrecto. Dos mapas con distribuciones de 1s distintas producen expresiones simplificadas diferentes, con distintos grupos y variables." },
+                    { id: 47, q: "Observa los dos mapas de Karnaugh. Un estudiante quiere que su programa funcione en más casos. ¿Qué mapa debe elegir?", a: "Debe elegir el mapa con más celdas con valor 1 (más grupos de 1s), ya que eso indica que la condición se cumple en más combinaciones de entradas." }
+                ]
+            },
+            {
+                id: "sec-7",
+                title: "Sección 7: Ciclos for y estructuras repetitivas — conceptos",
+                icon: "repeat",
+                color: "emerald",
+                questions: [
+                    { id: 48, q: "Un estudiante escribe ciclo externo range(3) e interno range(4). ¿Cuántas veces se mueve el personaje en total?", a: "12 veces: 3 iteraciones externas × 4 internas = 12 movimientos." },
+                    { id: 49, q: "Un estudiante usa if energy < 10 para mostrar un mensaje. ¿Qué ocurre al ejecutar el programa?", a: "El mensaje aparece cada vez que energy es menor a 10. Si energy >= 10, el mensaje no se muestra." },
+                    { id: 50, q: "Un estudiante quiere atacar solo cuando NO haya enemigos, pero usa if enemy. ¿Qué ocurre?", a: "El personaje ataca cuando SÍ hay enemigos (enemy=True), que es lo contrario de lo deseado. La condición correcta es if not enemy." },
+                    { id: 51, q: "Un estudiante quiere imprimir los números 1, 2 y 3, pero usa for i in range(3) e imprime i. ¿Qué sucede?", a: "El personaje dice 0, 1 y 2 en lugar de 1, 2 y 3, porque range(3) genera 0, 1 y 2. Se debe usar range(1, 4) o imprimir i + 1." },
+                    { id: 52, q: "Un estudiante quiere repetir una acción 5 veces. ¿Cuál opción cumple ese objetivo?", a: "for i in range(5) es la opción correcta: range(5) genera 5 valores (0–4), ejecutando el cuerpo del ciclo exactamente 5 veces." },
+                    { id: 53, q: "Un estudiante quiere repetir una acción en filas y columnas. ¿Qué estructura es adecuada?", a: "Un ciclo for anidado: el ciclo externo para las filas y el interno para las columnas dentro de cada fila." },
+                    { id: 54, q: "Un estudiante recorre una cuadrícula con ciclos anidados. ¿Qué representa cada ciclo?", a: "El ciclo externo representa las filas; el ciclo interno las columnas. El interno termina todo el recorrido de una fila antes de que el externo avance a la siguiente." },
+                    { id: 55, q: "Un estudiante quiere recorrer una cuadrícula de filas y columnas. ¿Qué estructura representa mejor este problema?", a: "Dos ciclos for anidados: for fila in range(n) como externo y for columna in range(m) como interno." },
+                    { id: 56, q: "El personaje debe atacar solo cuando no esté en peligro. ¿Qué condición es correcta?", a: "if not danger. El operador not invierte el booleano: cuando danger=False, not danger=True y el personaje puede atacar." }
+                ]
+            },
+            {
+                id: "sec-8",
+                title: "Sección 8: Diseño de interfaces y mensajes",
+                icon: "monitor",
+                color: "pink",
+                questions: [
+                    { id: 57, q: "Un sistema muestra 'Error en el proceso'. ¿Cuál es el problema principal?", a: "El mensaje es demasiado vago. No indica qué causó el error, dónde ocurrió ni cómo solucionarlo. Un buen mensaje debe ser claro, específico y orientar al usuario." },
+                    { id: 58, q: "El sistema presenta: '1. Guardar / Salir / 3- Editar'. ¿Cuál es el error principal?", a: "La inconsistencia en el formato: la opción 1 usa punto, 'Salir' no tiene número, y la 3 usa guion. Las interfaces deben ser consistentes para no confundir." },
+                    { id: 59, q: "El sistema pide un dato sin mostrar instrucción previa. ¿Cuál es el error principal?", a: "No se muestra un prompt que indique al usuario qué información debe ingresar. Siempre se debe mostrar una instrucción clara antes de pedir un dato." },
+                    { id: 60, q: "El sistema solicita una opción pero siempre ejecuta la misma acción. ¿Cuál es el error principal?", a: "No existe lógica condicional (if/elif) que distinga entre las opciones y ejecute acciones distintas según la elección del usuario." },
+                    { id: 61, q: "El sistema continúa sin verificar si el dato ingresado es válido. ¿Cuál es el error principal?", a: "No se realiza validación de entrada. Debe verificarse que el dato sea del tipo correcto y esté dentro del rango esperado antes de continuar." }
+                ]
+            }
+        ];
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Render Navigation
+        const navList = document.getElementById('nav-list');
+        const mobileSelect = document.getElementById('mobile-nav-select');
+        studyData.forEach(sec => {
+            navList.innerHTML += `
+                <a href="#${sec.id}" class="flex items-center gap-3 px-4 py-3 text-sm text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors">
+                    <i data-lucide="${sec.icon}" class="w-4 h-4"></i>
+                    <span>${sec.title}</span>
+                </a>
+            `;
+            mobileSelect.innerHTML += `<option value="${sec.id}">${sec.title}</option>`;
+        });
+        lucide.createIcons();
+
+        // Render Content
+        const container = document.getElementById('content-container');
+        studyData.forEach((sec, idx) => {
+            const delay = idx * 100;
+            let html = `
+                <section id="${sec.id}" class="fade-in scroll-mt-8" style="animation-delay: ${delay}ms">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="p-3 rounded-xl bg-${sec.color}-500/20 text-${sec.color}-400">
+                            <i data-lucide="${sec.icon}"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">${sec.title}</h3>
+                    </div>
+                    <div class="space-y-4">
+            `;
+
+            sec.questions.forEach((item, qIdx) => {
+                html += `
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-slate-700 transition-colors">
+                        <div class="p-5 cursor-pointer flex gap-4 items-start" onclick="toggleAnswer(this)">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-800 text-indigo-400 flex items-center justify-center font-bold text-sm">${item.id}</span>
+                            <div class="flex-1">
+                                <h4 class="text-lg font-medium text-slate-200 leading-relaxed">${item.q}</h4>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 flex-shrink-0 transition-transform duration-300 mt-1"></i>
+                        </div>
+                        <div class="answer-content px-5 pl-16 pb-0">
+                            <div class="bg-indigo-950/30 border border-indigo-500/30 rounded-lg p-4">
+                                <p class="text-indigo-300 font-medium text-sm mb-1">Respuesta Correcta</p>
+                                <p class="text-slate-300">${item.a}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div></section>`;
+            container.innerHTML += html;
+        });
+        lucide.createIcons();
+
+        // Toggle Logic
+        function toggleAnswer(el) {
+            const content = el.nextElementSibling;
+            const icon = el.querySelector('i');
+            content.classList.toggle('open');
+            icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Mobile Scroll
+        function scrollToSection(val) {
+            if (val) {
+                const el = document.getElementById(val);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
+
